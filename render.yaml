@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: agribank-hrm-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agribank-hrm-db
+          property: connectionString
+
+databases:
+  - name: agribank-hrm-db
+    databaseName: agribank_hrm
+    user: agribank_user
+    plan: free

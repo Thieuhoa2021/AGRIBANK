@@ -34,7 +34,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'OK', time: new Date() }
 
 const PORT = process.env.PORT || 5000;
 
-sequelize.sync({ alter: false }).then(async () => {
+sequelize.sync({ alter: true }).then(async () => {
   const count = await User.count();
   if (count === 0) {
     console.log('Database trống, chạy seed...');
